@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground — Kaki Kwan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --text: #000;
+      --muted: #000;
+      --accent: #000;
+      --line: #dcdcd8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { --pad: clamp(24px, 4vw, 64px); width: 100%; padding: 0 var(--pad); }
+
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px var(--pad);
+      margin: 0 calc(-1 * var(--pad));
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      transition: box-shadow .2s;
+    }
+    header.scrolled { box-shadow: 0 1px 0 var(--line); }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .frog { position: relative; display: inline-block; height: 40px; }
+    .frog img { height: 40px; width: auto; display: block; }
+    .frog .frog-hover { position: absolute; inset: 0; opacity: 0; }
+    .logo:hover .frog-hover { opacity: 1; }
+    .logo:hover .frog img:first-child { opacity: 0; }
+    nav { display: flex; align-items: center; gap: 36px; font-size: 16px; }
+    nav a { color: var(--muted); transition: color .2s; }
+    nav a.active { color: #72bf01; }
+    nav a:hover, .download:hover, .logo:hover { color: #bff102; }
+    .icon-link:hover { border-color: #bff102; }
+    .download, .logo, .icon-link { transition: color .2s, border-color .2s; }
+    .icon-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border: 1.5px solid var(--muted);
+      border-radius: 4px; font-size: 13px; font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { padding: 90px 0 50px; }
+    .hero h1 {
+      font-size: clamp(56px, 10vw, 104px);
+      font-weight: 500; line-height: 0.98; letter-spacing: -0.035em;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .intro {
+      margin-top: 44px; max-width: 560px;
+      font-size: 19px; line-height: 1.55; color: var(--muted);
+    }
+    .star { color: var(--text); font-size: 12px; }
+
+    /* Works */
+    hr { border: none; border-top: 1px solid var(--line); margin-top: 30px; }
+    .download {
+      display: inline-block; margin: 24px 0 22px;
+      font-size: 14px; border-bottom: 1px solid var(--text); padding-bottom: 3px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-bottom: 80px;
+    }
+    .card { display: block; }
+    .cover {
+      aspect-ratio: 4 / 3; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end; padding: 16px;
+      font-size: 13px; color: rgba(255,255,255,.8);
+    }
+    .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .card:hover .cover img { transform: scale(1.03); }
+    .card h3 { font-size: 15px; font-weight: 500; margin-top: 12px; }
+    .card p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Playground */
+    .page-title { padding: 70px 0 10px; }
+    .page-title h1 { font-size: clamp(48px, 8vw, 88px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+    .page-title p { margin-top: 20px; max-width: 560px; font-size: 19px; line-height: 1.55; }
+    .play {
+      columns: 3 280px; column-gap: 12px; padding: 30px 0 80px;
+    }
+    .tile { break-inside: avoid; margin-bottom: 12px; }
+    .tile .box {
+      display: flex; align-items: flex-end; padding: 16px;
+      font-size: 13px; color: rgba(255,255,255,.85);
+    }
+    .tile img { display: block; width: 100%; height: auto; }
+    .tile p { font-size: 13px; margin-top: 8px; }
+
+    /* Footer */
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px; font-size: 15px;
+    }
+    footer .links { display: flex; gap: 32px; flex-wrap: wrap; }
+    footer a { transition: color .2s; }
+    footer a:hover { color: #bff102; }
+
+    /* Mobile */
+    @media (max-width: 760px) {
+      nav { gap: 18px; font-size: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="./" class="logo" aria-label="Kaki Kwan, home">
+        <span class="frog">
+          <img src="images/frog.png" alt="">
+          <img src="images/frog-hover.png" alt="" class="frog-hover">
+        </span>
+        <span>Kaki Kwan</span>
+      </a>
+      <nav>
+        <a href="./">Works</a>
+        <a href="resume.pdf">Resume</a>
+        <a href="about.html">About</a>
+        <a href="playground.html" class="active">Playground</a>
+        <a href="https://www.linkedin.com/in/your-profile" class="icon-link" aria-label="LinkedIn">in</a>
+      </nav>
+    </header>
+
+    <section class="page-title">
+      <h1>Playground</h1>
+      <p>Sketches, experiments and side projects.</p>
+    </section>
+
+    <hr>
+
+    <section class="play">
+      <!-- To use a real image, replace a tile's box with:
+           <img src="images/play-1.jpg" alt="Short description">  -->
+      <div class="tile">
+        <div class="box" style="background:#c9b8a3; aspect-ratio:4 / 5;">Image</div>
+        <p>Sketch</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#4f6356; aspect-ratio:1 / 1;">Image</div>
+        <p>Type study</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#a56c44; aspect-ratio:4 / 3;">Image</div>
+        <p>Poster</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#1f2a44; aspect-ratio:3 / 4;">Image</div>
+        <p>Illustration</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#d9c06a; aspect-ratio:1 / 1;">Image</div>
+        <p>Lettering</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#8a9a8f; aspect-ratio:4 / 5;">Image</div>
+        <p>Motion test</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#b5563f; aspect-ratio:4 / 3;">Image</div>
+        <p>Experiment</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#6b5b7a; aspect-ratio:1 / 1;">Image</div>
+        <p>Doodle</p>
+      </div>
+      <div class="tile">
+        <div class="box" style="background:#937b5a; aspect-ratio:3 / 4;">Image</div>
+        <p>Zine</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kaki Kwan</span>
+      <div class="links">
+        <a href="mailto:kennies2004@gmail.com">kennies2004@gmail.com</a>
+        <a href="portfolio.pdf">PDF portfolio</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const header = document.querySelector('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll); onScroll();
+  </script>
+</body>
+</html>

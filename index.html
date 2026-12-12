@@ -14,7 +14,6 @@
       --muted: #000;
       --accent: #000;
       --line: #dcdcd8;
-      --max: 1100px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -24,13 +23,18 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .wrap { --pad: clamp(24px, 4vw, 64px); width: 100%; padding: 0 var(--pad); }
 
     /* Header */
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 28px 0;
+      padding: 20px var(--pad);
+      margin: 0 calc(-1 * var(--pad));
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      transition: box-shadow .2s;
     }
+    header.scrolled { box-shadow: 0 1px 0 var(--line); }
     .logo {
       display: inline-flex; align-items: center; gap: 10px;
       font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
@@ -42,7 +46,10 @@
     .logo:hover .frog img:first-child { opacity: 0; }
     nav { display: flex; align-items: center; gap: 36px; font-size: 16px; }
     nav a { color: var(--muted); transition: color .2s; }
-    nav a:hover, nav a.active { color: var(--text); }
+    nav a.active { color: #72bf01; }
+    nav a:hover, .download:hover, .logo:hover { color: #bff102; }
+    .icon-link:hover { border-color: #bff102; }
+    .download, .logo, .icon-link { transition: color .2s, border-color .2s; }
     .icon-link {
       display: inline-flex; align-items: center; justify-content: center;
       width: 26px; height: 26px; border: 1.5px solid var(--muted);
@@ -66,7 +73,7 @@
     hr { border: none; border-top: 1px solid var(--line); margin-top: 30px; }
     .download {
       display: inline-block; margin: 24px 0 22px;
-      font-size: 14px; border-bottom: 1px solid var(--text); padding-bottom: 3px;
+      font-size: 14px;
     }
     .grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
@@ -74,7 +81,7 @@
     }
     .card { display: block; }
     .cover {
-      aspect-ratio: 4 / 3; position: relative; overflow: hidden;
+      aspect-ratio: 4 / 3; position: relative; overflow: hidden; border-radius: 12px;
       display: flex; align-items: flex-end; padding: 16px;
       font-size: 13px; color: rgba(255,255,255,.8);
     }
@@ -83,18 +90,30 @@
     .card h3 { font-size: 15px; font-weight: 500; margin-top: 12px; }
     .card p { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
+    /* Footer */
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px; font-size: 15px;
+    }
+    footer .links { display: flex; gap: 32px; flex-wrap: wrap; }
+    footer a { transition: color .2s; }
+    footer a:hover { color: #bff102; }
+
     /* Mobile */
     @media (max-width: 760px) {
       nav { gap: 18px; font-size: 14px; }
       .grid { grid-template-columns: 1fr; }
       .hero { padding-top: 50px; }
+      .desk-br { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a href="index.html" class="logo" aria-label="Kaki Kwan, home">
+      <a href="./" class="logo" aria-label="Kaki Kwan, home">
         <span class="frog">
           <img src="images/frog.png" alt="">
           <img src="images/frog-hover.png" alt="" class="frog-hover">
@@ -102,19 +121,20 @@
         <span>Kaki Kwan</span>
       </a>
       <nav>
-        <a href="index.html" class="active">Works</a>
+        <a href="./" class="active">Works</a>
         <a href="resume.pdf">Resume</a>
         <a href="about.html">About</a>
+        <a href="playground.html">Playground</a>
         <a href="https://www.linkedin.com/in/your-profile" class="icon-link" aria-label="LinkedIn">in</a>
       </nav>
     </header>
 
     <section class="hero">
-      <h1>I build<br><span class="accent">systems</span><br>out of words.</h1>
+      <h1>I design for<br><span class="accent">clarity, function</span><br>and impact.</h1>
       <p class="intro">
-        Kaki Kwan is a visual experience designer who lets the work speak.
-        Identity, editorial, UX, motion, information design, and everything.<br>
-        A senior at Your School<span class="star">★</span>
+        Kaki is a graphic designer driven by curiosity, thoughtful storytelling,
+        and a love for visual communication. Her approach to design balances
+        creativity with clarity,<br class="desk-br"> purpose, and personality.
       </p>
     </section>
 
@@ -138,9 +158,52 @@
       <a href="#" class="card">
         <div class="cover" style="background:#a56c44;">Cover image</div>
         <h3>Project Three</h3>
-        <p>UX · 2025</p>
+        <p>UX · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#1f2a44;">Cover image</div>
+        <h3>Project Four</h3>
+        <p>Motion · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#c9b8a3;">Cover image</div>
+        <h3>Project Five</h3>
+        <p>Packaging · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#b5563f;">Cover image</div>
+        <h3>Project Six</h3>
+        <p>Poster · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#6b5b7a;">Cover image</div>
+        <h3>Project Seven</h3>
+        <p>Branding · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#8a9a8f;">Cover image</div>
+        <h3>Project Eight</h3>
+        <p>Information design · 2026</p>
+      </a>
+      <a href="#" class="card">
+        <div class="cover" style="background:#d9c06a;">Cover image</div>
+        <h3>Project Nine</h3>
+        <p>Illustration · 2026</p>
       </a>
     </section>
+
+    <footer>
+      <span>© 2026 Kaki Kwan</span>
+      <div class="links">
+        <a href="mailto:kennies2004@gmail.com">kennies2004@gmail.com</a>
+        <a href="portfolio.pdf">PDF portfolio</a>
+      </div>
+    </footer>
   </div>
+  <script>
+    const header = document.querySelector('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll); onScroll();
+  </script>
 </body>
 </html>
